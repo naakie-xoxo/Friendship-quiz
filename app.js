@@ -14,23 +14,23 @@
     ["MUSIC FASHION FILM","Malcolm Todd","BRAT","IGOR","Rocket"]
   ];
   const questions = [
-    {text:"I'm hungry as hell the whole day cause I've not eaten. I'm daydreaming about food. What food am I usually daydreaming of",type:"choice",options:["Loaded Fries from Sweet Top","Fried Rice from Block B","Bread and Egg","Kenkey with Stew/Pepper & Sausage & Eggs"],correct:"Kenkey with Stew/Pepper & Sausage & Eggs"},
-    {text:"I love her you love her too I hope and she’ll fill up my wrapped. And my favorite song by her too",type:"text",placeholder:"Type the artist and song...",check:a=>{const n=normal(a);return n.includes("charli xcx") && n.includes("persona")},expected:"Charli XCX — Persona"},
-    {text:"I love it with all my heart but I’m scared to watch it some more cause BOYYY am I attached to them and their world",type:"choice",options:["Gossip Girl","Nobody Wants This","Gilmore girls","MSA"],correct:"Nobody Wants This"},
+    {text:"I'm hungry as hell BEACAUSE I have not eaten the whole day. I'm daydreaming about food. What food am I usually daydreaming of?",type:"choice",options:["Loaded Fries from Sweet Top","Fried Rice from Block B","Bread and Egg","Kenkey with Stew/Pepper & Sausage & Eggs"],correct:"Kenkey with Stew/Pepper & Sausage & Eggs"},
+    {text:"I love her. You love her too. I hope and she’ll fill up my Wrapped. Oh, and type my favorite song by her too.",type:"text",placeholder:"Type the artist and song...",check:a=>{const n=normal(a);return n.includes("charli xcx") && n.includes("persona")},expected:"Charli XCX — Persona"},
+    {text:"I love this show with all my heart, but I’m scared to watch it some more. And that is because BOYYY am I attached to them and their world. What show?",type:"choice",options:["Gossip Girl","Nobody Wants This","Gilmore girls","MSA"],correct:"Nobody Wants This"},
     {text:"Favourite animated show",type:"text",placeholder:"Type answer...",check:a=>similar(normal(a),"rick and morty"),expected:"Rick and Morty"},
     {text:"Preferred jewellery (gold or silver?)",type:"choice",options:["Gold","Silver"],correct:"Gold"},
-    {text:"and what do I wanna start wearing?",type:"choice",options:["Rings","Anklets","Bracelets","Earrings"],correct:"Rings"},
+    {text:"and what (jewelry) do I wanna start wearing?",type:"choice",options:["Rings","Anklets","Bracelets","Earrings"],correct:"Rings"},
     {text:"A book I loved as a child",type:"choice",options:["Horrid Henry","Dork Diaries","Dear Dumb Diary","Mad Scientist"],correct:"Mad Scientist"},
     {text:"Favourite genre of movies",type:"choice",options:["Comedy","Romance","Thriller","Sci Fi"],accepted:["Comedy","Romance","Sci Fi"]},
-    {text:"My ideal way to spend an afternoon. Academic free.",type:"text",placeholder:"Type what you think...",check:a=>{const n=normal(a);return ["sims","cai","character ai","sleep","nap","sleeping"].some(k=>n.includes(k))},expected:"Any answer involving Sims, CAI or sleeping"},
-    {text:"Something I spent too much money on recently",type:"choice",options:["Skincare and jewelry","Clothes","Food","Outings"],correct:"Skincare and jewelry"},
+    {text:"My ideal way to spend an afternoon. Academic free, of course.",type:"text",placeholder:"Type what you think...",check:a=>{const n=normal(a);return ["sims","cai","character ai","sleep","nap","sleeping"].some(k=>n.includes(k))},expected:"Any answer involving Sims, CAI or sleeping"},
+    {text:"Something(s) I spent too much money on recently",type:"choice",options:["Skincare and jewelry","Clothes","Food","Outings"],correct:"Skincare and jewelry"},
     {text:"My least favorite app",type:"choice",hint:"Hint: Think about how many apps have personally offended me. 😀",options:["Snap","Instagram","TikTok","YouTube"],anyCorrect:true},
     {text:"My favorite app",type:"choice",options:["Cai","Status AI","Screenzen","Telegram"],correct:"Cai"},
     {text:"Favorite colors",type:"choice",options:["Yellow and white","Pink and green","Black and gold","White and pink"],correct:"Pink and green"},
     {text:"What am I trying to improve on lately?",type:"text",placeholder:"Type answer...",check:a=>{const n=normal(a);return ["school","grade","cgpa","university","academ","study","course","gpa","class"].some(k=>n.includes(k))},expected:"Anything about school, grades or CGPA"},
     {text:"my preferred Fanta flavor",type:"choice",options:["Fanta Orange","Fanta lemon","Fanta cocktail","Fanta strawberry"],correct:"Fanta cocktail"},
-    {text:"A little habit that's very characteristic of me",type:"text",placeholder:"What do you think? Be honest 🥹",unscored:true,expected:"Saved for Naakie's personal judgement"},
-    {text:"Arrange these albums i love in the order i love them. Starting from Most liked to Least liked",type:"order",expected:"One of three accepted album orders"},
+    {text:"A little habit that's very characteristic of me, hehe. Type it.",type:"text",placeholder:"What do you think? Be honest 🥹",unscored:true,expected:"Saved for Naakie's personal judgement"},
+    {text:"Arrange these albums i love in the order of how much i love them. Starting from Most liked to Least liked",type:"order",expected:"One of three accepted album orders"},
     {text:"My favorite movie ever",type:"choice",options:["Shrek","Shrek 2","Shrek 3","Shrek 4"],anyCorrect:true},
     {text:"I have a son with you and what’s his name?",type:"text",placeholder:"Type his name...",check:a=>similar(normal(a),"penguino"),expected:"Penguino"},
     {text:"Does Naakie love sweet shit ?",type:"choice",options:["Yes","YES","OBVIIIIII","YES OBVIIIII DUHHH"],anyCorrect:true}
@@ -92,11 +92,11 @@
     if(index<questions.length-1){index++;if(index===16)albumOrder=[...albums];render()}else finish();
   }
   function verdictFor(s){
-    if(s<=5)return `now honey.🫩 let’s be serious. Grounds, this is grounds. Getting a score of ${s} means you do NOT know Naakie well enough and you should probably spend more time trying to. Ugh, we can’t even look at you right now😩🤚🏽`;
+    if(s<=5)return `Now, honey.🫩 let’s be serious. Grounds, this is grounds. Getting a score of ${s} means you do NOT know Naakie well enough and you should probably spend more time trying to. Ugh, we can’t even look at you right now😩🤚🏽`;
     if(s<=10)return `Oh………. A……. ${s}, ummm…. Chile anyways so. 😀\nGetting a Score of ${s} STRONGLY HEAVILY STATISTICALLY shows yOU HATE ME😭😭😭😭😭😭😭🏃🏽‍♀️🏃🏽‍♀️🏃🏽‍♀️🏃🏽‍♀️🏃🏽‍♀️🏃🏽‍♀️. Now think about how you’re going to make it up to me cause this ISSSSS a no. Also, it’s grounds.`;
-    if(s<=15)return `HMMM I can’t be too mad but is till am, hmph. 😡 A ${s}???? Now honey…. Surely you know your sweet girl better than this. I wonder what you got wrong 🤨 but it’s fine. I think it’s time you start planning a date/quality time and absorbing all the info you’ve seemed to miss. Haha. Anyways, Naakie will see you soon. Make sure of it. YOU NEED IT😋😋😋`;
-    if(s<=18)return `OOKKKKAAYYYY ILL GIVE YOU 4 starssss⭐️⭐️⭐️⭐️ daddy. Not bad at ALL🤚🏽❤️ Room for improvement most def most def buuuuttttt you did pretty amaze and for that I am feeling seen. Thank you lovey. Thanks you. Now tell me, what did you get wrong?? Andddddd when are you gonna make it up to me for getting them wrong? 💜👀👀 muahhhh`;
-    return `UMMMM HOLD THE PHONE??!!! 🤨 WHEN WHAT HOW WHO????? They gave whooooo a score of ${s}???? ⭐️⭐️⭐️⭐️⭐️ star Joeyyyyy, I’ll definitely order this ride again 😏😏😏😏. So I guess you do know Naakie pretty well so far and I guess you have been paying attention huh? Well that’s good. That’s real good. I’m so happy about that. Thank you thank you thank to my #1 fan. I love you muah muah muah kisses from your face to your tip❤️`;
+    if(s<=15)return `HMMM I can’t be too mad but I still am, hmph. 😡 Cause a ${s}???? Now, honey…. surely you know your sweet girl better than this. I wonder what you got wrong 🤨 but it’s fine. I think it’s time you start planning a date/quality time and absorbing all the info you’ve seemed to miss. Haha. Anyways, Naakie will see you soon. Make sure of it. YOU NEED IT😋😋😋`;
+    if(s<=18)return `OOKKKKAAYYYY I'LL GIVE YOU 4 starssss⭐️⭐️⭐️⭐️ daddy. Not bad at ALL🤚🏽❤️ Room for improvement most def most def buuuuttttt you did pretty amaze and for that I am feeling seen. Thank you lovey. Thanks you. Now tell me, what did you get wrong?? Andddddd when are you gonna make it up to me for getting them wrong? 💜👀👀 muahhhh`;
+    return `UMMMM HOLD THE PHONE??!!! (shrek's voice) 🤨 WHEN, WHAT, HOW, WHO????? They gave whooooo a score of ${s}???? ⭐️⭐️⭐️⭐️⭐️ star Joeyyyyy, I’ll definitely order this ride again 😏😏😏😏. So I guess you do know Naakie pretty well so far, and I guess you have been paying attention too, huh? Well that’s good. That’s real good. I’m so happy about that. Thank you thank you thank to my #1 fan. I love you muah muah muah kisses from your face to your tip❤️`;
   }
   function finish(){
     $("finalScore").textContent=score;$("verdict").textContent=verdictFor(score);$("resultTitle").textContent=score>=16?"Well, look at you!":"Well, well, well...";
