@@ -24,14 +24,14 @@
     {text:"Favourite genre of movies",type:"choice",options:["Comedy","Romance","Thriller","Sci Fi"],accepted:["Comedy","Romance","Sci Fi"]},
     {text:"My ideal way to spend an afternoon. Academic free, of course.",type:"text",placeholder:"Type what you think...",check:a=>{const n=normal(a);return ["sims","cai","character ai","sleep","nap","sleeping"].some(k=>n.includes(k))},expected:"Any answer involving Sims, CAI or sleeping"},
     {text:"Something(s) I spent too much money on recently",type:"choice",options:["Skincare and jewelry","Clothes","Food","Outings"],correct:"Skincare and jewelry"},
-    {text:"My least favorite app",type:"choice",hint:"Hint: Think about how many apps have personally offended me. 😀",options:["Snap","Instagram","TikTok","YouTube"],anyCorrect:true},
+    {text:"My least favorite app",type:"choice",hint:"THE CORPORATIONS. YOU KNOW HOW I FEEL ABOUT THE CORPORATIONS.",options:["Snap","Instagram","TikTok","YouTube"],multiSelect:true,anyCorrect:true},
     {text:"My favorite app",type:"choice",options:["Cai","Status AI","Screenzen","Telegram"],correct:"Cai"},
     {text:"Favorite colors",type:"choice",options:["Yellow and white","Pink and green","Black and gold","White and pink"],correct:"Pink and green"},
     {text:"What am I trying to improve on lately?",type:"text",placeholder:"Type answer...",check:a=>{const n=normal(a);return ["school","grade","cgpa","university","academ","study","course","gpa","class"].some(k=>n.includes(k))},expected:"Anything about school, grades or CGPA"},
     {text:"my preferred Fanta flavor",type:"choice",options:["Fanta Orange","Fanta lemon","Fanta cocktail","Fanta strawberry"],correct:"Fanta cocktail"},
-    {text:"A little habit that's very characteristic of me, hehe. Type it.",type:"text",placeholder:"What do you think? Be honest 🥹",unscored:true,expected:"Saved for Naakie's personal judgement"},
+    {text:"A little habit that's very characteristic of me, hehe. Type it.",type:"text",placeholder:"What do you think? Be honest (˶ᵔ ᵕ ᵔ˶)",unscored:true,expected:"Saved for Naakie's personal judgement"},
     {text:"Arrange these albums i love in the order of how much i love them. Starting from Most liked to Least liked",type:"order",expected:"One of three accepted album orders"},
-    {text:"My favorite movie ever",type:"choice",options:["Shrek","Shrek 2","Shrek 3","Shrek 4"],anyCorrect:true},
+    {text:"My favorite movie ever",type:"choice",hint:"I’m glad there’s going to be a fifth one, because four was never enough.",options:["Shrek","Shrek 2","Shrek 3","Shrek 4"],multiSelect:true,anyCorrect:true},
     {text:"I have a son with you and what’s his name?",type:"text",placeholder:"Type his name...",check:a=>similar(normal(a),"penguino"),expected:"Penguino"},
     {text:"Does Naakie love sweet shit ?",type:"choice",options:["Yes","YES","OBVIIIIII","YES OBVIIIII DUHHH"],anyCorrect:true}
   ];
@@ -42,6 +42,7 @@
   function similar(a,b){return a===b || (a.length>=Math.max(5,b.length-2) && distance(a,b)<=2)}
   function isCorrect(q,a){
     if(q.unscored)return null;
+    if(q.multiSelect)return Array.isArray(a) && a.length>=2;
     if(q.anyCorrect)return true;
     if(q.type==="order")return acceptedAlbumOrders.some(order=>order.every((v,i)=>v===a[i]));
     if(q.check)return q.check(a||"");
@@ -62,8 +63,9 @@
     if(q.type==="choice"){
       const list=document.createElement("div");list.className="choice-list";
       q.options.forEach(opt=>{
-        const b=document.createElement("button");b.className="choice"+(answers[index]===opt?" selected":"");b.innerHTML=`<span class="choice-mark">${answers[index]===opt?"✓":""}</span><span></span>`;b.querySelector("span:last-child").textContent=opt;
-        b.onclick=()=>{answers[index]=opt;renderChoices(list,q);$("nextButton").disabled=false};list.appendChild(b);
+        const selected=q.multiSelect?(answers[index]||[]).includes(opt):answers[index]===opt;
+        const b=document.createElement("button");b.className="choice"+(selected?" selected":"");b.innerHTML=`<span class="choice-mark">${selected?"✓":""}</span><span></span>`;b.querySelector("span:last-child").textContent=opt;
+        b.onclick=()=>{if(q.multiSelect){const picked=answers[index]||[];answers[index]=picked.includes(opt)?picked.filter(x=>x!==opt):[...picked,opt]}else{answers[index]=opt}renderChoices(list,q);$("nextButton").disabled=q.multiSelect?(answers[index]||[]).length<2:false};list.appendChild(b);
       });area.appendChild(list);
     } else if(q.type==="order"){
       const list=document.createElement("div");list.className="album-list";
@@ -81,13 +83,13 @@
     }
     $("backButton").disabled=index===0;$("backButton").style.opacity=index===0?".35":"1";
     $("nextButton").textContent=index===questions.length-1?"Finish the quiz ♡":"Next question →";
-    $("nextButton").disabled=answers[index]===null || (typeof answers[index]==="string"&&!answers[index].trim());
+    $("nextButton").disabled=q.multiSelect?(answers[index]||[]).length<2:answers[index]===null || (typeof answers[index]==="string"&&!answers[index].trim());
   }
-  function renderChoices(list,q){list.innerHTML="";q.options.forEach(opt=>{const b=document.createElement("button");b.className="choice"+(answers[index]===opt?" selected":"");b.innerHTML=`<span class="choice-mark">${answers[index]===opt?"✓":""}</span><span></span>`;b.querySelector("span:last-child").textContent=opt;b.onclick=()=>{answers[index]=opt;renderChoices(list,q);$("nextButton").disabled=false};list.appendChild(b)})}
+  function renderChoices(list,q){list.innerHTML="";q.options.forEach(opt=>{const selected=q.multiSelect?(answers[index]||[]).includes(opt):answers[index]===opt;const b=document.createElement("button");b.className="choice"+(selected?" selected":"");b.innerHTML=`<span class="choice-mark">${selected?"✓":""}</span><span></span>`;b.querySelector("span:last-child").textContent=opt;b.onclick=()=>{if(q.multiSelect){const picked=answers[index]||[];answers[index]=picked.includes(opt)?picked.filter(x=>x!==opt):[...picked,opt]}else{answers[index]=opt}renderChoices(list,q);$("nextButton").disabled=q.multiSelect?(answers[index]||[]).length<2:false};list.appendChild(b)})}
   function moveAlbum(i,delta){const j=i+delta;if(j<0||j>=albumOrder.length)return;[albumOrder[i],albumOrder[j]]=[albumOrder[j],albumOrder[i]];answers[index]=[...albumOrder];render()}
   function toast(){const t=$("toast");t.classList.remove("hidden");t.style.animation="none";void t.offsetWidth;t.style.animation="";setTimeout(()=>t.classList.add("hidden"),950);if(navigator.vibrate)navigator.vibrate(35)}
   function advance(){
-    const q=questions[index]; if(q.unscored){toast()}else if(isCorrect(q,answers[index])){score++;toast()}
+    const q=questions[index]; if(q.multiSelect && (answers[index]||[]).length<2)return; if(q.unscored){toast()}else if(isCorrect(q,answers[index])){score++;toast()}
     $("liveScore").textContent=score;
     if(index<questions.length-1){index++;if(index===16)albumOrder=[...albums];render()}else finish();
   }
