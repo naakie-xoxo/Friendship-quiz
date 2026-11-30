@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6AD8FB">
+  <title>Naakie's Friendship Quiz ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="decor decor-star">✳</div><div class="decor decor-heart">♡</div><div class="decor decor-spark">✦</div>
+  <header class="topbar">
+    <a class="wordmark" href="#" id="homeLink">NAAKIE<span>♡</span></a>
+    <button class="text-button" id="scorebookLink">Naakie's scorebook ↗</button>
+  </header>
+
+  <main class="shell">
+    <section id="welcome" class="panel welcome-panel">
+      <div class="sticker sticker-one">૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა</div>
+      <p class="eyebrow">A VERY IMPORTANT INVESTIGATION</p>
+      <h1>How well do<br><span>you know</span> Naakie?</h1>
+      <p class="intro">20 questions. One Joel. Absolutely no pressure. (There is pressure.)</p>
+      <div class="welcome-art">
+        <span>♡</span><span>✿</span><span>★</span><span>♡</span><span>✧</span>
+      </div>
+      <label class="field-label" for="playerName">First things first, what's your name?</label>
+      <input id="playerName" class="text-input" maxlength="40" autocomplete="name" placeholder="Enter your name...">
+      <button class="primary-button" id="startButton">Let's play! <span>→</span></button>
+      <p class="tiny-note">Made with love, pink pixels & questionable expectations.</p>
+    </section>
+
+    <section id="game" class="panel game-panel hidden">
+      <div class="game-head">
+        <div><p class="eyebrow" id="roundLabel">THE BASICS</p><p class="player-greeting" id="greeting"></p></div>
+        <div class="score-pill">♡ <span id="liveScore">0</span></div>
+      </div>
+      <div class="progress-meta"><span id="questionCounter">QUESTION 1 OF 20</span><span id="progressPercent">5%</span></div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <div class="question-area">
+        <div class="question-number" id="questionNumber">01</div>
+        <h2 id="questionText"></h2>
+        <p id="questionHint" class="question-hint hidden"></p>
+        <div id="answerArea"></div>
+      </div>
+      <div class="game-actions">
+        <button class="quiet-button" id="backButton">← Back</button>
+        <button class="primary-button" id="nextButton" disabled>Next question →</button>
+      </div>
+      <p class="tiny-note center">Your answers are saved when you finish.</p>
+    </section>
+
+    <section id="result" class="panel result-panel hidden">
+      <div class="result-confetti">✦　♡　✳　♡　✦</div>
+      <p class="eyebrow">THE INVESTIGATION IS OVER</p>
+      <h1 id="resultTitle">Well, well, well...</h1>
+      <div class="result-score"><strong id="finalScore">0</strong><span>/ 20</span></div>
+      <p class="verdict" id="verdict"></p>
+      <div class="result-actions">
+        <button class="primary-button" id="replayButton">Play again ↻</button>
+        <button class="secondary-button" id="reviewButton">Review answers</button>
+      </div>
+      <p class="tiny-note" id="saveStatus">Saving your attempt...</p>
+    </section>
+
+    <section id="review" class="panel review-panel hidden">
+      <p class="eyebrow">THE RECEIPTS</p><h1>Your answers</h1>
+      <div id="reviewList"></div>
+      <button class="primary-button" id="reviewDone">Back to results</button>
+    </section>
+
+    <section id="scorebook" class="panel scorebook-panel hidden">
+      <p class="eyebrow">PRIVATE LITTLE CORNER</p>
+      <h1>Naakie's scorebook</h1>
+      <p class="intro">Only Naakie should be able to see the full attempt history.</p>
+      <div id="adminLogin">
+        <label class="field-label" for="adminEmail">Email</label>
+        <input class="text-input" id="adminEmail" type="email" placeholder="Your admin email">
+        <label class="field-label" for="adminPassword">Password</label>
+        <input class="text-input" id="adminPassword" type="password" placeholder="Your password">
+        <button class="primary-button" id="adminLoginButton">Unlock scorebook →</button>
+        <p class="tiny-note" id="adminMessage"></p>
+      </div>
+      <div id="adminContent" class="hidden">
+        <div class="scorebook-toolbar"><span id="attemptCount">0 attempts</span><button class="text-button" id="logoutButton">Log out</button></div>
+        <div id="attemptList"></div>
+      </div>
+      <button class="quiet-button" id="backHomeButton">← Back to quiz</button>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status">(^_^)</div>
+  <footer>NAKIE'S LITTLE CORNER OF THE INTERNET <span>♡</span></footer>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
