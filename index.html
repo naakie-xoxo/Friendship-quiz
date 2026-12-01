@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=music-player-2">
+  <link rel="stylesheet" href="styles.css?v=music-player-3">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -93,20 +93,31 @@
   </main>
 
   <aside class="music-widget" aria-label="Quiz soundtrack">
-    <button id="musicToggle" class="music-toggle" type="button" aria-expanded="false" aria-controls="musicPlayer">♫ <span>PLAYBOY BUNNY</span></button>
+    <audio id="soundtrack" preload="metadata" loop>
+      <source src="assets/playboy-bunny.mp3" type="audio/mpeg">
+    </audio>
+    <button id="musicToggle" class="music-toggle" type="button" aria-expanded="false" aria-controls="musicPlayer">♫ <span>PLAYBOY BUNNY</span><i class="music-toggle-dot"></i></button>
     <div id="musicPlayer" class="music-player hidden">
       <div class="music-player-heading">
-        <div><strong>Playboy Bunny</strong><span>Charli xcx · Quiz soundtrack</span></div>
+        <img class="music-cover" src="https://coverartarchive.org/release/84ae325c-67db-493a-91c0-e56c15881afb/front-500.jpg" alt="Music, Fashion, Film album cover" onerror="this.src='https://coverartarchive.org/release/37b917a7-bfe9-4965-bfe8-36dc25ddfdf3/front-500.jpg'">
+        <div class="music-track-copy"><strong>Playboy Bunny</strong><span>Charli xcx · Music, Fashion, Film</span><small>YOUR QUIZ SOUNDTRACK ♡</small></div>
         <button id="musicClose" class="music-close" type="button" aria-label="Close music player">×</button>
       </div>
-      <iframe title="Playboy Bunny by Charli xcx on Apple Music" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" height="150" style="width:100%;max-width:660px;overflow:hidden;border-radius:12px;border:0" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/song/6794163253"></iframe>
-      <a class="music-open-link" href="https://music.apple.com/us/song/6794163253" target="_blank" rel="noopener noreferrer">Open in Apple Music ↗</a>
+      <div class="music-controls">
+        <button id="musicPlay" class="music-play" type="button" aria-label="Play soundtrack"><span id="musicPlayIcon">▶</span></button>
+        <div class="music-timeline">
+          <input id="musicSeek" class="music-seek" type="range" min="0" max="100" value="0" step="1" aria-label="Seek through song">
+          <div class="music-times"><span id="musicCurrent">0:00</span><span id="musicDuration">0:00</span></div>
+        </div>
+      </div>
+      <div class="music-volume-row"><span>♡</span><input id="musicVolume" type="range" min="0" max="1" value="0.75" step="0.01" aria-label="Volume"><span>♫</span></div>
+      <p class="music-footnote">a little soundtrack for your little investigation ✿</p>
     </div>
   </aside>
 
   <div id="toast" class="toast hidden" role="status">(^_^)</div>
   <footer>NAAKIE'S LITTLE CORNER OF THE INTERNET <span>♡</span></footer>
   <script src="config.js"></script>
-  <script src="app.js?v=music-player-1"></script>
+  <script src="app.js?v=music-player-2"></script>
 </body>
 </html>
