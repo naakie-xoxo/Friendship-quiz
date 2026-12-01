@@ -59,6 +59,13 @@
       <h1 id="resultTitle">Well, well, well...</h1>
       <div class="result-score"><strong id="finalScore">0</strong><span>/ 20</span></div>
       <p class="verdict" id="verdict"></p>
+      <div class="experience-rating" id="experienceRating">
+        <p class="rating-question">How was your quiz experience?</p><p class="rating-subtitle">Rate it out of 5.</p>
+        <div class="rating-options">
+          <button type="button" class="rating-option" data-rating="1">1</button><button type="button" class="rating-option" data-rating="2">2</button><button type="button" class="rating-option" data-rating="3">3</button><button type="button" class="rating-option" data-rating="4">4</button><button type="button" class="rating-option" data-rating="5">5</button>
+        </div>
+        <div class="rating-actions"><button class="primary-button" id="submitRating" disabled>Submit rating & save</button><button class="secondary-button" id="skipRating" type="button">Skip</button></div>
+      </div>
       <div class="result-actions">
         <button class="primary-button" id="replayButton">Play again ↻</button>
         <button class="secondary-button" id="reviewButton">Review answers</button>
