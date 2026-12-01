@@ -136,17 +136,25 @@
   }
 
   const musicToggle=$("musicToggle"), musicPlayer=$("musicPlayer");
-  const soundtrack=$("soundtrack"), playButton=$("musicPlay"), playIcon=$("musicPlayIcon");
-  const seek=$("musicSeek"), currentTime=$("musicCurrent"), duration=$("musicDuration"), volume=$("musicVolume");
+  const spotifyEmbed=$("spotifyEmbed");
+  const soundtrackTracks=[
+    {title:"Rock Music",artist:"Charli xcx",duration:"1:55",url:"https://open.spotify.com/embed/track/3cWQRSutAjP6PY3kPzgi2b?utm_source=generator&theme=0"},
+    {title:"Way To Go",artist:"Empire of the Sun",duration:"3:12",url:"https://open.spotify.com/embed/track/4IBNwkGcqXpHyPAMsE5ahk?utm_source=generator&theme=0"}
+  ];
+  let activeSoundtrack=0;
   function setMusicOpen(open){musicPlayer.classList.toggle("hidden",!open);musicToggle.setAttribute("aria-expanded",String(open));}
-  function paintPlayState(){const playing=!soundtrack.paused;playButton.setAttribute("aria-label",playing?"Pause soundtrack":"Play soundtrack");playIcon.textContent=playing?"Ⅱ":"▶";musicToggle.classList.toggle("is-playing",playing);}
-  function clock(value){if(!Number.isFinite(value))return "0:00";const m=Math.floor(value/60),s=Math.floor(value%60);return m+":"+String(s).padStart(2,"0")}
-  playButton.onclick=async()=>{if(soundtrack.paused){try{await soundtrack.play()}catch(e){console.warn("Soundtrack could not start:",e)}}else soundtrack.pause();paintPlayState()};
-  soundtrack.addEventListener("play",paintPlayState);soundtrack.addEventListener("pause",paintPlayState);
-  soundtrack.addEventListener("loadedmetadata",()=>{duration.textContent=clock(soundtrack.duration);seek.max=String(Math.floor(soundtrack.duration||0))});
-  soundtrack.addEventListener("timeupdate",()=>{currentTime.textContent=clock(soundtrack.currentTime);seek.value=String(Math.floor(soundtrack.currentTime||0));const pct=soundtrack.duration?(soundtrack.currentTime/soundtrack.duration)*100:0;seek.style.setProperty("--played",pct+"%")});
-  seek.oninput=()=>{soundtrack.currentTime=Number(seek.value)};
-  volume.oninput=()=>{soundtrack.volume=Number(volume.value)};
+  function selectSoundtrackTrack(next){
+    activeSoundtrack=Math.max(0,Math.min(soundtrackTracks.length-1,next));
+    const track=soundtrackTracks[activeSoundtrack];
+    $("musicTrackTitle").textContent=track.title;
+    $("musicTrackArtist").textContent=track.artist+" · "+track.duration;
+    $("musicTrackCount").textContent="TRACK "+(activeSoundtrack+1)+" OF "+soundtrackTracks.length;
+    $("musicPrev").disabled=activeSoundtrack===0;
+    $("musicNext").disabled=activeSoundtrack===soundtrackTracks.length-1;
+    spotifyEmbed.src=track.url;
+  }
+  $("musicPrev").onclick=()=>selectSoundtrackTrack(activeSoundtrack-1);
+  $("musicNext").onclick=()=>selectSoundtrackTrack(activeSoundtrack+1);
   $("musicClose").onclick=()=>setMusicOpen(false);
   musicToggle.onclick=()=>setMusicOpen(musicPlayer.classList.contains("hidden"));
 
