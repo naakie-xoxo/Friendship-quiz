@@ -15,7 +15,7 @@
   ];
   const questions = [
     {text:"I'm hungry as hell BECAUSE I have not eaten the whole day. I'm daydreaming about food. What food am I usually daydreaming of?",type:"choice",options:["Loaded Fries from Sweet Top","Fried Rice from Block B","Bread and Egg","Kenkey with Stew/Pepper & Sausage & Eggs"],correct:"Kenkey with Stew/Pepper & Sausage & Eggs"},
-    {text:"I love her. You love her too. I also hope that she will fill up my Wrapped. Oh, and type my favorite song by her too.",type:"text",placeholder:"Type the artist and song...",check:a=>{const n=normal(a);return n.includes("charli xcx") && n.includes("persona")},expected:"Charli XCX — Persona"},
+    {text:"I love her. You love her too. I also hope that she will fill up my Wrapped. Oh, and type my favorite song by her too.",type:"text",placeholder:"Type the artist and song...",check:a=>{const n=normal(a);return n.includes("charli xcx") && (n.includes("persona") || n.includes("rock music"))},expected:"Charli XCX — Persona"},
     {text:"I love this show with all my heart, but I’m scared to watch it some more. And that is because BOYYY am I attached to them and their world. What show?",type:"choice",options:["Gossip Girl","Nobody Wants This","Gilmore girls","MSA"],correct:"Nobody Wants This"},
     {text:"Favourite animated show",type:"text",placeholder:"Type answer...",check:a=>similar(normal(a),"rick and morty"),expected:"Rick and Morty"},
     {text:"Preferred jewellery (gold or silver?)",type:"choice",options:["Gold","Silver"],correct:"Gold"},
@@ -25,14 +25,14 @@
     {text:"My ideal way to spend an afternoon. Academic free, of course.",type:"text",placeholder:"Type what you think...",check:a=>{const n=normal(a);return ["sims","cai","character ai","sleep","nap","sleeping"].some(k=>n.includes(k))},expected:"Any answer involving Sims, CAI or sleeping"},
     {text:"Something(s) I spent too much money on recently",type:"choice",options:["Skincare and jewelry","Clothes","Food","Outings"],correct:"Skincare and jewelry"},
     {text:"My least favorite app",type:"choice",hint:"THE CORPORATIONS. YOU KNOW HOW I FEEL ABOUT THE CORPORATIONS.",options:["Snap","Instagram","TikTok","YouTube"],multiSelect:true,anyCorrect:true},
-    {text:"My favorite app",type:"choice",options:["Cai","Status AI","Screenzen","Telegram"],correct:"Cai"},
+    {text:"My favorite app",type:"choice",options:["CAI","Something else","ScreenZen","Telegram"],accepted:["CAI","Something else","ScreenZen"]},
     {text:"Favorite colors",type:"choice",options:["Yellow and white","Pink and green","Black and gold","White and pink"],correct:"Pink and green"},
-    {text:"What am I trying to improve on lately?",type:"text",placeholder:"Type answer...",check:a=>{const n=normal(a);return ["school","grade","cgpa","university","academ","study","course","gpa","class"].some(k=>n.includes(k))},expected:"Anything about school, grades or CGPA"},
+    {text:"What am I trying to improve on lately?",type:"text",placeholder:"Type answer...",check:a=>{const n=normal(a);return ["school","grade","cgpa","university","academ","study","course","gpa","class","appearance","looks","style","beauty","physical","dressing","dress","fashion","outfit","clothes","skincare","makeup","hair","presentation","body"].some(k=>n.includes(k))},expected:"Anything about school, grades or CGPA"},
     {text:"my preferred Fanta flavor",type:"choice",options:["Fanta Orange","Fanta lemon","Fanta cocktail","Fanta strawberry"],correct:"Fanta cocktail"},
     {text:"A little habit that's very characteristic of me, hehe. Type it.",type:"text",placeholder:"What do you think? Be honest (˶ᵔ ᵕ ᵔ˶)",unscored:true,expected:"Saved for Naakie's personal judgement"},
     {text:"Arrange these albums i love in the order of how much i love them. Starting from Most liked to Least liked",type:"order",expected:"One of three accepted album orders"},
     {text:"My favorite movie ever",type:"choice",hint:"I’m glad there’s going to be a fifth one, because four was never enough.",options:["Shrek","Shrek 2","Shrek 3","Shrek 4"],multiSelect:true,anyCorrect:true},
-    {text:"I have a son with you and what’s his name?",type:"text",placeholder:"Type his name...",check:a=>similar(normal(a),"penguino"),expected:"Penguino"},
+    {text:"I have a son. What’s his name? (my plushie)",type:"text",placeholder:"Type his name...",check:a=>similar(normal(a),"penguino"),expected:"Penguino"},
     {text:"Does Naakie love sweet shit ?",type:"choice",options:["Yes","YES","OBVIIIIII","YES OBVIIIII DUHHH"],anyCorrect:true}
   ];
 
@@ -110,7 +110,7 @@
     else {$("saveStatus").textContent="Preview mode: shared database not connected yet. Set up Supabase to sync across devices.";const local=JSON.parse(localStorage.getItem("naakieAttempts")||"[]");local.unshift({...payload,created_at:new Date().toISOString()});localStorage.setItem("naakieAttempts",JSON.stringify(local))}
   }
   function start(){player=$("playerName").value.trim();if(!player){$("playerName").focus();return}index=0;score=0;answers=Array(questions.length).fill(null);albumOrder=[...albums];show("game");render()}
-  function review(){const list=$("reviewList");list.innerHTML="";questions.forEach((q,i)=>{const item=document.createElement("div");item.className="review-item";const title=document.createElement("strong");title.textContent=`${i+1}. ${q.text}`;const ans=document.createElement("p");ans.textContent=`Joel's answer: ${Array.isArray(answers[i])?answers[i].join(" → "):answers[i]||"No answer"}`;item.append(title,ans);if(q.unscored){const note=document.createElement("p");note.className="review-correct";note.textContent="Saved for Naakie's personal judgement (not scored)";item.append(note)}else{const result=document.createElement("p");result.className="review-correct";result.textContent=isCorrect(q,answers[i])?"Correct ♡":"Not quite";item.append(result)}list.append(item)});show("review")}
+  function review(){const list=$("reviewList");list.innerHTML="";questions.forEach((q,i)=>{const item=document.createElement("div");item.className="review-item";const title=document.createElement("strong");title.textContent=`${i+1}. ${q.text}`;const ans=document.createElement("p");ans.textContent=`${player}'s answer: ${Array.isArray(answers[i])?answers[i].join(" → "):answers[i]||"No answer"}`;item.append(title,ans);if(q.unscored){const note=document.createElement("p");note.className="review-correct";note.textContent="Saved for Naakie's personal judgement (not scored)";item.append(note)}else{const result=document.createElement("p");result.className="review-correct";result.textContent=isCorrect(q,answers[i])?"Correct ♡":"Not quite";item.append(result)}list.append(item)});show("review")}
   async function loadScorebook(){
     $("adminLogin").classList.remove("hidden");$("adminContent").classList.add("hidden");$("adminMessage").textContent="";
     if(!supabase){$("adminMessage").textContent="Connect Supabase in config.js before using the shared scorebook.";return}
@@ -122,7 +122,7 @@
     if(error){$("attemptList").textContent="Could not load attempts. Check the admin login and database policies.";return}
     $("attemptCount").textContent=`${data.length} ${data.length===1?"attempt":"attempts"}`;
     const list=$("attemptList");list.innerHTML="";
-    if(!data.length){list.textContent="No attempts yet. Joel better get playing.";return}
+    if(!data.length){list.textContent="No attempts yet. Someone better get playing.";return}
     data.forEach(row=>{
       const card=document.createElement("article");card.className="attempt-card";
       const top=document.createElement("div");top.className="attempt-top";
@@ -136,27 +136,9 @@
   }
 
   const musicToggle=$("musicToggle"), musicPlayer=$("musicPlayer");
-  const spotifyEmbed=$("spotifyEmbed");
-  const soundtrackTracks=[
-    {title:"Rock Music",artist:"Charli xcx",duration:"1:55",url:"https://open.spotify.com/embed/track/3cWQRSutAjP6PY3kPzgi2b?utm_source=generator&theme=0"},
-    {title:"Way To Go",artist:"Empire of the Sun",duration:"3:12",url:"https://open.spotify.com/embed/track/4IBNwkGcqXpHyPAMsE5ahk?utm_source=generator&theme=0"}
-  ];
-  let activeSoundtrack=0;
   function setMusicOpen(open){musicPlayer.classList.toggle("hidden",!open);musicToggle.setAttribute("aria-expanded",String(open));}
-  function selectSoundtrackTrack(next){
-    activeSoundtrack=Math.max(0,Math.min(soundtrackTracks.length-1,next));
-    const track=soundtrackTracks[activeSoundtrack];
-    $("musicTrackTitle").textContent=track.title;
-    $("musicTrackArtist").textContent=track.artist+" · "+track.duration;
-    $("musicTrackCount").textContent="TRACK "+(activeSoundtrack+1)+" OF "+soundtrackTracks.length;
-    $("musicPrev").disabled=activeSoundtrack===0;
-    $("musicNext").disabled=activeSoundtrack===soundtrackTracks.length-1;
-    spotifyEmbed.src=track.url;
-  }
-  $("musicPrev").onclick=()=>selectSoundtrackTrack(activeSoundtrack-1);
-  $("musicNext").onclick=()=>selectSoundtrackTrack(activeSoundtrack+1);
-  $("musicClose").onclick=()=>setMusicOpen(false);
   musicToggle.onclick=()=>setMusicOpen(musicPlayer.classList.contains("hidden"));
+  $("musicClose").onclick=()=>setMusicOpen(false);
 
   $("startButton").onclick=start;$("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")start()});
   $("nextButton").onclick=advance;$("backButton").onclick=()=>{if(index>0){index--;render()}};
