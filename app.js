@@ -93,15 +93,15 @@
     $("liveScore").textContent=score;
     if(index<questions.length-1){index++;if(index===16)albumOrder=[...albums];render()}else finish();
   }
-  function verdictFor(s){
-    if(s<=5)return `Now, honey.🫩 let’s be serious. Grounds, this is grounds. Getting a score of ${s} means you do NOT know Naakie well enough and you should probably spend more time trying to. Ugh, we can’t even look at you right now😩🤚🏽`;
-    if(s<=10)return `Oh………. A……. ${s}, ummm…. Chile anyways so. 😀\nGetting a Score of ${s} STRONGLY HEAVILY STATISTICALLY shows yOU HATE ME😭😭😭😭😭😭😭🏃🏽‍♀️🏃🏽‍♀️🏃🏽‍♀️🏃🏽‍♀️🏃🏽‍♀️🏃🏽‍♀️. Now think about how you’re going to make it up to me cause this ISSSSS a no. Also, it’s grounds.`;
-    if(s<=15)return `HMMM I can’t be too mad but I still am, hmph. 😡 Cause a ${s}???? Now, honey…. surely you know your sweet girl better than this. I wonder what you got wrong 🤨 but it’s fine. I think it’s time you start planning a date/quality time and absorbing all the info you’ve seemed to miss. Haha. Anyways, Naakie will see you soon. Make sure of it. YOU NEED IT😋😋😋`;
-    if(s<=18)return `OOKKKKAAYYYY I'LL GIVE YOU 4 starssss⭐️⭐️⭐️⭐️ daddy. Not bad at ALL🤚🏽❤️ Room for improvement most def, most def. Buuuuttttt you did pretty amaze and for that I am feeling SEEN. Thank you lovey. Thanks youUU. Now tell me, what did you get wrong?? Andddddd when are you gonna make it up to me for getting them wrong? 💜👀👀 muahhhh`;
-    return `UMMMM HOLD THE PHONE??!!! (shrek's voice) 🤨 WHEN, WHAT, HOW, WHO????? They gave whooooo a score of ${s}???? ⭐️⭐️⭐️⭐️⭐️ star Joeyyyyy, I’ll definitely order this ride again 😏😏😏😏. So I guess you do know Naakie pretty well so far, and I guess you have been paying attention too, huh? Well that’s good. That’s real good. I’m so happy about that. Thank you thank you thank to my #1 fan. I love you muah muah muah kisses from your face to your tip❤️`;
+  function verdictFor(s, name){
+    if(s<=5)return `Now, ${name}. Let’s be serious. Grounds, this is grounds. Getting a score of ${s} means you do NOT know Naakie well enough and you should probably spend more time trying to. We can’t even look at you right now.`;
+    if(s<=10)return `Oh………. A……. ${s}, ummm…. Chile anyways so. Getting a score of ${s} STRONGLY HEAVILY STATISTICALLY shows you do not know Naakie well enough. Now think about how you're going to improve this, because this ISSSSS a no. Also, it's grounds.`;
+    if(s<=15)return `HMMM I can’t be too mad but I still am, hmph. Cause a ${s}???? Now, ${name}…. surely you know Naakie better than this. I wonder what you got wrong, but it’s fine. Maybe spend a little more time paying attention to the details. Anyways, we'll see how you do next time.`;
+    if(s<=18)return `OOKKKKAAYYYY I'll give you 4 stars. Not bad at ALL. Room for improvement most definitely, but you did pretty amaze and for that you deserve your flowers. Thank you for paying attention. Now tell me, what did you get wrong??`;
+    return `UMMMM HOLD THE PHONE??!!! (Shrek's voice) WHEN, WHAT, HOW, WHO????? They gave ${name} a score of ${s}???? Five stars. So I guess you do know Naakie pretty well so far, and you have been paying attention too, huh? Well, that's good. That's real good. Thank you, thank you, thank you to my #1 fan.`;
   }
   function finish(){
-    $("finalScore").textContent=score;$("verdict").textContent=verdictFor(score);$("resultTitle").textContent=score>=16?"Well, look at you!":"Well, well, well...";
+    $("finalScore").textContent=score;$("verdict").textContent=verdictFor(score,player);$("resultTitle").textContent=score>=16?"Well, look at you!":"Well, well, well...";
     show("result");saveAttempt();
   }
   async function saveAttempt(){
