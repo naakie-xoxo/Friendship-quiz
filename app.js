@@ -135,6 +135,11 @@
     })
   }
 
+  const musicToggle=$("musicToggle"), musicPlayer=$("musicPlayer");
+  function setMusicOpen(open){musicPlayer.classList.toggle("hidden",!open);musicToggle.setAttribute("aria-expanded",String(open));}
+  musicToggle.onclick=()=>setMusicOpen(musicPlayer.classList.contains("hidden"));
+  $("musicClose").onclick=()=>setMusicOpen(false);
+
   $("startButton").onclick=start;$("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")start()});
   $("nextButton").onclick=advance;$("backButton").onclick=()=>{if(index>0){index--;render()}};
   $("replayButton").onclick=()=>{start()};$("reviewButton").onclick=review;$("reviewDone").onclick=()=>show("result");
