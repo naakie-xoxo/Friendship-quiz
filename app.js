@@ -139,6 +139,8 @@
       top.append(name,sc);const date=document.createElement("div");date.className="attempt-date";date.textContent=new Date(row.created_at).toLocaleString();
       const details=document.createElement("details");details.className="attempt-details";const summary=document.createElement("summary");summary.textContent="View all answers";details.append(summary);
       (row.answers||[]).filter(a=>a.number!==undefined).forEach(a=>{const line=document.createElement("div");line.className="attempt-answer";const b=document.createElement("b");b.textContent=`${a.number}. ${a.question}`;const p=document.createElement("span");p.textContent=`Answer: ${Array.isArray(a.answer)?a.answer.join(" → "):a.answer||"No answer"}${a.unscored?" · Not scored":a.correct?" · Correct":" · Incorrect"}`;line.append(b,p);details.append(line)});
+      const ratingValue=(row.answers||[]).find(a=>a.feedback_rating!==undefined)?.feedback_rating;
+      if(ratingValue!==undefined){const rating=document.createElement("div");rating.className="attempt-rating";rating.textContent="Experience rating: "+ratingValue+"/5";card.append(rating)}
       card.append(top,date,details);list.append(card)
     })
   }
