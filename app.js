@@ -25,7 +25,7 @@
     {text:"My ideal way to spend an afternoon. Academic free, of course.",type:"text",placeholder:"Type what you think...",check:a=>{const n=normal(a);return ["sims","cai","character ai","sleep","nap","sleeping"].some(k=>n.includes(k))},expected:"Any answer involving Sims, CAI or sleeping"},
     {text:"Something(s) I spent too much money on recently",type:"choice",options:["Skincare and jewelry","Clothes","Food","Outings"],correct:"Skincare and jewelry"},
     {text:"My least favorite app",type:"choice",hint:"THE CORPORATIONS. YOU KNOW HOW I FEEL ABOUT THE CORPORATIONS.",options:["Snap","Instagram","TikTok","YouTube"],multiSelect:true,anyCorrect:true},
-    {text:"My favorite app",type:"choice",options:["CAI","Something else","ScreenZen","Telegram"],accepted:["CAI","Something else","ScreenZen"]},
+    {text:"My favorite app",type:"choice",options:["CAI","Something else","ScreenZen","Telegram"],accepted:["CAI","Something else","ScreenZen","Status AI"]},
     {text:"Favorite colors",type:"choice",options:["Yellow and white","Pink and green","Black and gold","White and pink"],correct:"Pink and green"},
     {text:"What am I trying to improve on lately?",type:"text",placeholder:"Type answer...",check:a=>{const n=normal(a);return ["school","grade","cgpa","university","academ","study","course","gpa","class","appearance","looks","style","beauty","physical","dressing","dress","fashion","outfit","clothes","skincare","makeup","hair","presentation","body"].some(k=>n.includes(k))},expected:"Anything about school, grades or CGPA"},
     {text:"my preferred Fanta flavor",type:"choice",options:["Fanta Orange","Fanta lemon","Fanta cocktail","Fanta strawberry"],correct:"Fanta cocktail"},
@@ -100,16 +100,24 @@
     if(s<=18)return `OOKKKKAAYYYY I'll give you 4 stars. Not bad at ALL. Room for improvement most definitely, but you did pretty amaze and for that you deserve your flowers. Thank you for paying attention. Now tell me, what did you get wrong??`;
     return `UMMMM HOLD THE PHONE??!!! (Shrek's voice) WHEN, WHAT, HOW, WHO????? They gave ${name} a score of ${s}???? Five stars. So I guess you do know Naakie pretty well so far, and you have been paying attention too, huh? Well, that's good. That's real good. Thank you, thank you, thank you to my #1 fan.`;
   }
+  let selectedExperienceRating=null, attemptSaved=false;
   function finish(){
     $("finalScore").textContent=score;$("verdict").textContent=verdictFor(score,player);$("resultTitle").textContent=score>=16?"Well, look at you!":"Well, well, well...";
-    show("result");saveAttempt();
+    selectedExperienceRating=null;attemptSaved=false;
+    document.querySelectorAll(".rating-option").forEach(button=>button.classList.remove("selected"));
+    $("submitRating").disabled=true;
+    show("result");
   }
   async function saveAttempt(){
-    const payload={player_name:player,score,answers:questions.map((q,i)=>({number:i+1,question:q.text,answer:answers[i],correct:q.unscored?null:isCorrect(q,answers[i]),unscored:!!q.unscored}))};
-    if(supabase){const {error}=await supabase.from("quiz_attempts").insert(payload);$("saveStatus").textContent=error?"Could not sync this attempt. Check your database setup.":"Attempt saved to Naakie's scorebook ♡";if(error)console.error(error)}
+    if(attemptSaved)return;
+    const savedAnswers=questions.map((q,i)=>({number:i+1,question:q.text,answer:answers[i],correct:q.unscored?null:isCorrect(q,answers[i]),unscored:!!q.unscored}));
+    if(selectedExperienceRating!==null)savedAnswers.push({feedback_rating:selectedExperienceRating});
+    const payload={player_name:player,score,answers:savedAnswers};
+    if(supabase){const {error}=await supabase.from("quiz_attempts").insert(payload);$("saveStatus").textContent=error?"Could not sync this attempt. Check your database setup.":"Attempt saved to Naakie's scorebook ♡";if(error){console.error(error);return}}
     else {$("saveStatus").textContent="Preview mode: shared database not connected yet. Set up Supabase to sync across devices.";const local=JSON.parse(localStorage.getItem("naakieAttempts")||"[]");local.unshift({...payload,created_at:new Date().toISOString()});localStorage.setItem("naakieAttempts",JSON.stringify(local))}
+    attemptSaved=true;
   }
-  function start(){player=$("playerName").value.trim();if(!player){$("playerName").focus();return}index=0;score=0;answers=Array(questions.length).fill(null);albumOrder=[...albums];show("game");render()}
+  function start(){player=$("playerName").value.trim();if(!player){$("playerName").focus();return}index=0;score=0;answers=Array(questions.length).fill(null);albumOrder=[...albums];selectedExperienceRating=null;attemptSaved=false;show("game");render()}
   function review(){const list=$("reviewList");list.innerHTML="";questions.forEach((q,i)=>{const item=document.createElement("div");item.className="review-item";const title=document.createElement("strong");title.textContent=`${i+1}. ${q.text}`;const ans=document.createElement("p");ans.textContent=`${player}'s answer: ${Array.isArray(answers[i])?answers[i].join(" → "):answers[i]||"No answer"}`;item.append(title,ans);if(q.unscored){const note=document.createElement("p");note.className="review-correct";note.textContent="Saved for Naakie's personal judgement (not scored)";item.append(note)}else{const result=document.createElement("p");result.className="review-correct";result.textContent=isCorrect(q,answers[i])?"Correct ♡":"Not quite";item.append(result)}list.append(item)});show("review")}
   async function loadScorebook(){
     $("adminLogin").classList.remove("hidden");$("adminContent").classList.add("hidden");$("adminMessage").textContent="";
@@ -130,7 +138,7 @@
       const sc=document.createElement("span");sc.className="attempt-score";sc.textContent=`${row.score}/20`;
       top.append(name,sc);const date=document.createElement("div");date.className="attempt-date";date.textContent=new Date(row.created_at).toLocaleString();
       const details=document.createElement("details");details.className="attempt-details";const summary=document.createElement("summary");summary.textContent="View all answers";details.append(summary);
-      (row.answers||[]).forEach(a=>{const line=document.createElement("div");line.className="attempt-answer";const b=document.createElement("b");b.textContent=`${a.number}. ${a.question}`;const p=document.createElement("span");p.textContent=`Answer: ${Array.isArray(a.answer)?a.answer.join(" → "):a.answer||"No answer"}${a.unscored?" · Not scored":a.correct?" · Correct":" · Incorrect"}`;line.append(b,p);details.append(line)});
+      (row.answers||[]).filter(a=>a.number!==undefined).forEach(a=>{const line=document.createElement("div");line.className="attempt-answer";const b=document.createElement("b");b.textContent=`${a.number}. ${a.question}`;const p=document.createElement("span");p.textContent=`Answer: ${Array.isArray(a.answer)?a.answer.join(" → "):a.answer||"No answer"}${a.unscored?" · Not scored":a.correct?" · Correct":" · Incorrect"}`;line.append(b,p);details.append(line)});
       card.append(top,date,details);list.append(card)
     })
   }
@@ -140,6 +148,9 @@
   musicToggle.onclick=()=>setMusicOpen(musicPlayer.classList.contains("hidden"));
   $("musicClose").onclick=()=>setMusicOpen(false);
 
+  document.querySelectorAll(".rating-option").forEach(button=>{button.onclick=()=>{selectedExperienceRating=Number(button.dataset.rating);document.querySelectorAll(".rating-option").forEach(b=>b.classList.toggle("selected",b===button));$("submitRating").disabled=false}});
+  $("submitRating").onclick=saveAttempt;
+  $("skipRating").onclick=()=>{selectedExperienceRating=null;saveAttempt()};
   $("startButton").onclick=start;$("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")start()});
   $("nextButton").onclick=advance;$("backButton").onclick=()=>{if(index>0){index--;render()}};
   $("replayButton").onclick=()=>{start()};$("reviewButton").onclick=review;$("reviewDone").onclick=()=>show("result");
