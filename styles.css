@@ -86,3 +86,18 @@ h2{font-size:clamp(22px,5vw,32px);line-height:1.35;letter-spacing:-1px;margin:0 
 footer{text-align:center;padding:0 15px 26px;font-size:9px;letter-spacing:2px;font-weight:900;color:#276b83}
 footer span{color:#d84f9e}
 @media(max-width:520px){.topbar{height:65px;padding:0 17px}.shell{margin:15px auto 35px}.panel{border-radius:24px;padding:24px 20px}.sticker-one{right:18px;top:22px;font-size:25px}.game-actions{align-items:center}.game-actions .primary-button{padding:14px 16px}.result-actions{grid-template-columns:1fr}.decor{font-size:40px}.result-score strong{font-size:76px}}
+
+
+/* Floating soundtrack player */
+.music-widget{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.music-toggle{display:flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:12px 17px;background:#28202b;color:#fff;font-size:13px;font-weight:900;letter-spacing:.7px;box-shadow:0 7px 24px rgba(40,32,43,.22)}
+.music-toggle[aria-expanded="true"]{background:#bd5799}
+.music-player{width:min(360px,calc(100vw - 36px));padding:14px;background:#fffafc;border:1px solid #f1d9e8;border-radius:20px;box-shadow:0 12px 35px rgba(40,32,43,.2)}
+.music-player-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px}
+.music-player-heading strong,.music-player-heading span{display:block}
+.music-player-heading strong{font-family:"Comfortaa",sans-serif;font-size:14px}
+.music-player-heading span{font-size:11px;color:#796d79;margin-top:4px}
+.music-close{border:0;background:#f9e1ef;color:#984c7e;border-radius:50%;width:30px;height:30px;font-size:21px;line-height:1}
+.music-player iframe{display:block;min-height:150px}
+.music-open-link{display:inline-block;margin:8px 0 0 2px;color:#a34d85;font-size:11px;font-weight:900;text-decoration:none}
+@media(max-width:520px){.music-widget{right:12px;bottom:12px}.music-toggle{padding:11px 14px}.music-player{width:min(340px,calc(100vw - 24px))}}
