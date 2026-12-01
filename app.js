@@ -136,9 +136,19 @@
   }
 
   const musicToggle=$("musicToggle"), musicPlayer=$("musicPlayer");
+  const soundtrack=$("soundtrack"), playButton=$("musicPlay"), playIcon=$("musicPlayIcon");
+  const seek=$("musicSeek"), currentTime=$("musicCurrent"), duration=$("musicDuration"), volume=$("musicVolume");
   function setMusicOpen(open){musicPlayer.classList.toggle("hidden",!open);musicToggle.setAttribute("aria-expanded",String(open));}
-  musicToggle.onclick=()=>setMusicOpen(musicPlayer.classList.contains("hidden"));
+  function paintPlayState(){const playing=!soundtrack.paused;playButton.setAttribute("aria-label",playing?"Pause soundtrack":"Play soundtrack");playIcon.textContent=playing?"Ⅱ":"▶";musicToggle.classList.toggle("is-playing",playing);}
+  function clock(value){if(!Number.isFinite(value))return "0:00";const m=Math.floor(value/60),s=Math.floor(value%60);return m+":"+String(s).padStart(2,"0")}
+  playButton.onclick=async()=>{if(soundtrack.paused){try{await soundtrack.play()}catch(e){console.warn("Soundtrack could not start:",e)}}else soundtrack.pause();paintPlayState()};
+  soundtrack.addEventListener("play",paintPlayState);soundtrack.addEventListener("pause",paintPlayState);
+  soundtrack.addEventListener("loadedmetadata",()=>{duration.textContent=clock(soundtrack.duration);seek.max=String(Math.floor(soundtrack.duration||0))});
+  soundtrack.addEventListener("timeupdate",()=>{currentTime.textContent=clock(soundtrack.currentTime);seek.value=String(Math.floor(soundtrack.currentTime||0));const pct=soundtrack.duration?(soundtrack.currentTime/soundtrack.duration)*100:0;seek.style.setProperty("--played",pct+"%")});
+  seek.oninput=()=>{soundtrack.currentTime=Number(seek.value)};
+  volume.oninput=()=>{soundtrack.volume=Number(volume.value)};
   $("musicClose").onclick=()=>setMusicOpen(false);
+  musicToggle.onclick=()=>setMusicOpen(musicPlayer.classList.contains("hidden"));
 
   $("startButton").onclick=start;$("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")start()});
   $("nextButton").onclick=advance;$("backButton").onclick=()=>{if(index>0){index--;render()}};
